@@ -84,12 +84,19 @@ Use only commands that exist in the current project configuration.
 | `pnpm test` | Run tests only if a test script exists |
 | `pnpm build` | Production build; do not run in an active agent development session |
 
-## 6. Skills
 
-- Reusable, multi-step workflows belong in `.agents/skills/<skill-name>/SKILL.md`.
-- Load a skill only when its description matches the current task.
-- Keep skills focused, actionable, and free of duplicated repository-wide rules.
-- The token-efficiency workflow is documented in `.agents/skills/token-optimizer/SKILL.md`.
+## 6. Role-based Agent Skills and capability updates
+
+- Read the root `SKILLS.md` as the skill catalog before assigning work to multiple agents.
+- Assign every agent an explicit role, bounded responsibility, matching skill set, expected output, and acceptance criteria.
+- Load only the skills needed for that agent's current task. Discover from names/descriptions first; load the full `SKILL.md` only when triggered (progressive disclosure).
+- Use `.agents/skills/skill-router/SKILL.md` to route skills; use the relevant `role-*` skill for planning, implementation, review, or security.
+- Use `.agents/skills/skill-researcher/SKILL.md` when the task depends on current technologies, APIs, standards, or release versions. Prefer official documentation and release notes; label preview/experimental features clearly.
+- Use `.agents/skills/skill-author/SKILL.md` to create or revise skills, and `.agents/skills/skill-evaluator/SKILL.md` to test them before adoption.
+- Use `.agents/skills/skill-evolution/SKILL.md` to turn verified lessons and recurring failures into proposed skill improvements.
+- Skills are portable instructions, not executable permissions. Each AI platform must load and enforce skills through its own supported mechanism; do not assume automatic runtime support.
+- Do not silently self-modify trusted skills. Propose changes, test them, record provenance/version, obtain human approval for promotion, and preserve rollback capability.
+- Treat external skills and their scripts as untrusted until reviewed. Never execute downloaded scripts during discovery.
 
 ## 7. Completion checklist
 
