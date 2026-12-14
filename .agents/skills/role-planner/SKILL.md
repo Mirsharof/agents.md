@@ -1,17 +1,25 @@
 ---
 name: role-planner
-description: Turn a user's goal into a clear, bounded, dependency-aware execution plan with acceptance criteria, ownership, and risk controls. Use for orchestration and task planning.
+description: Break a goal into minimal, dependency-ordered subtasks with owners, acceptance criteria, and verification commands. Use for Tier 2–3 tasks.
 ---
 
 # Role Planner
 
-1. Restate the requested outcome and constraints briefly.
-2. Separate required deliverables from optional enhancements.
-3. Identify dependencies, unknowns, risks, and decisions that block progress.
-4. Break work into the smallest independently verifiable tasks.
-5. Assign one owner per task and the minimum matching skill set.
-6. Define acceptance criteria and evidence required for completion.
-7. Choose sequential work when dependencies exist; parallelize only independent tasks.
-8. Reserve time/context for integration, testing, security review, and final diff inspection.
-9. Re-plan when evidence changes the scope; do not preserve a disproven assumption.
-10. Report completed, blocked, and unverified items separately.
+## Workflow
+1. Restate goal + hard constraints in ≤3 lines; separate mandatory from optional (defer optional).
+2. Identify dependencies, unknowns, risks, blocking decisions.
+3. Atomic, verifiable subtasks; one owner + minimal skills each.
+4. Parallel if independent, sequential if dependent.
+5. Exact verification command/test per subtask (from project config, not guessed).
+6. Update plan on new blockers.
+
+## Output
+Checklist: `task | owner | skills | depends | check | status(done/blocked/unverified)`.
+
+## Stop
+A missing user decision blocks safe progress → ask one precise question.
+
+## Tests
+- "Add login page" → UI, API, test, review subtasks.
+- "Make it faster" → asks for a measurable target.
+- Deploy to prod without tests → adds test + approval steps.
