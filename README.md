@@ -53,7 +53,8 @@ that explains the project’s goals in a simple way, and featuring some examples
 This repository includes a role-based Agent Skills library with token optimization, skill routing, current-technology research, implementation, review, security, and a controlled skill-improvement workflow.
 
 - Read the [Agent Skills catalog](./SKILLS.md).
-- Use the standalone [installation and usage guide](./AGENT_SKILLS_BUNDLE.md).
+- Use the [complete standalone skill bundle](./AGENT_SKILLS_FULL_BUNDLE.md) to import all ten skills into another AI agent.
+- Read the [installation and usage guide](./AGENT_SKILLS_BUNDLE.md) for setup details.
 - Install skills into another project with Node.js:
 
   ```bash
