@@ -10,7 +10,7 @@ description: Create or refactor focused, low-token, portable Agent Skills with p
 2. One responsibility per skill; keep `SKILL.md` <120 lines, move large tables to `references/` (loaded on demand).
 3. Frontmatter: `name` = folder name `[a-z0-9-]`; `description` = what it does + when to use (trigger words users actually say).
 4. Body: workflow, output format, stop conditions, `## Tests` (normal, edge, refusal).
-5. Concise imperative English; no generic "be an expert", no undated pinned versions, no unreviewed scripts.
+5. Concise imperative English by default (use the project's language if it specifies one); no generic "be an expert", no undated pinned versions, no unreviewed scripts.
 
 ## Output
 New/updated `SKILL.md` + its tests, ready for `skill-evaluator`.
