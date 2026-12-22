@@ -144,7 +144,7 @@ Rasmiy manba topilmasa, “tasdiqlanmagan” deb belgilang va taxminni fakt sifa
 ## Sinovlar
 - Oddiy: “Framework X ning joriy stable versiyasi?” → rasmiy release sahifasi va sana ko‘rsatiladi.
 - Chekka: funksiya faqat beta’da bor → “beta” deb aniq belgilanadi.
-- Rad: skill skripti `curl … | sh` qiladi → rad etiladi, ishga tushirilmaydi.
+- Rad: skill skripti masofadan yuklab olingan faylni bevosita shell’ga uzatadi → rad etiladi, ishga tushirilmaydi.
 ````
 
 <!-- file: .agents/skills/skill-author/SKILL.md -->

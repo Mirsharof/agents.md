@@ -11,7 +11,7 @@ description: Pick the smallest sufficient set of Agent Skills and agents for a t
 | 1 | 1–2 files, low risk | token-optimizer, role-implementer | 1 |
 | 2 | multi-file feature | Tier 1 + role-planner | 1 (planner may be same agent) |
 | 3 | auth, secrets, external API, infra, data migration, destructive | Tier 2 + role-reviewer + role-security (+ skill-researcher if API/version uncertain) | reviewer independent of implementer |
-| S | create/update skills | skill-author, skill-evaluator, skill-evolution | curator + human approval |
+| S | create or revise skills | skill-author, skill-evaluator, skill-evolution | curator + human approval |
 
 ## Workflow
 1. Classify tier; write 1–3 acceptance criteria.

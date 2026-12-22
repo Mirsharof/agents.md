@@ -21,4 +21,4 @@ No official source → mark `UNVERIFIED`; never present guesses as fact.
 ## Tests
 - "Current stable version of X?" → official release URL + date.
 - Feature only in beta → labeled `beta`.
-- Skill script does `curl … | sh` → rejected, not executed.
+- Skill script pipes a remote download into a shell → rejected, not executed.
