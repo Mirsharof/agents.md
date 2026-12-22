@@ -106,6 +106,7 @@ Use only commands that exist in the current project configuration.
 - Human approval required: delete, external publish, financial, account, or permission changes.
 - Never report an unrun check as passed. Never skip security checks or required tests to save tokens.
 - Handoff: `GOAL | FILES | DIFF | CHECK | RISK | NEXT`.
+- Multi-agent work: follow `ORCHESTRATION.md` (Opus decides, Haiku `searcher` searches, Sonnet `coder` implements).
 
 ## 7. Completion checklist
 
