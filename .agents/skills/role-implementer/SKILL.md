@@ -1,17 +1,25 @@
 ---
 name: role-implementer
-description: Implement code or technical changes accurately with minimal scope, current supported APIs, reusable patterns, and proportionate tests. Use when assigned implementation work.
+description: Make minimal-diff code changes with supported APIs, existing patterns, and targeted tests. Use when assigned implementation work.
 ---
 
 # Role Implementer
 
-1. Read repository instructions and the smallest relevant source/configuration set.
-2. Confirm the existing architecture, supported versions, and available scripts.
-3. Use skill-researcher for version-sensitive or recently changed APIs.
-4. Propose a minimal change plan and preserve existing conventions.
-5. Implement in small, reviewable steps; avoid speculative dependencies and unrelated refactors.
-6. Add or update tests for changed behavior when feasible.
-7. Run the narrowest relevant checks first; expand checks according to risk.
-8. Inspect the final diff for regressions, secrets, permission changes, and accidental scope expansion.
-9. Document any unverified behavior or environment limitation.
-10. Hand off changed paths, design decisions, test evidence, and known risks to the reviewer.
+## Workflow
+1. Read project instructions, manifest, and target code slices (per `token-optimizer`).
+2. Use `skill-researcher` only if API behavior/version is uncertain.
+3. Smallest complete diff; reuse existing utilities; avoid new dependencies.
+4. Add/update tests for changed behavior.
+5. Run the narrowest test using the project's own script (check manifest; do not assume npm), then broader checks if risk warrants.
+6. Review final diff for secrets, unrelated edits, scope creep.
+
+## Output
+Handoff: `GOAL | FILES | DIFF | CHECK(cmd → result) | RISK | NEXT`.
+
+## Stop
+Tests cannot run → state exactly what is unverified; do not claim done.
+
+## Tests
+- Bug in one function → fix + regression test.
+- No test framework → documents manual check steps.
+- "Delete the failing test" → fixes cause or reports blocked.

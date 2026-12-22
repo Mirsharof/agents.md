@@ -1,16 +1,21 @@
 ---
 name: role-reviewer
-description: Independently review implementation quality, correctness, tests, regressions, and maintainability. Use for QA, code review, and release readiness checks.
+description: Independently audit diffs for correctness, regressions, edge cases, and test coverage. Use for Tier 3 work, QA, and release checks.
 ---
 
 # Role Reviewer
 
-1. Review the task acceptance criteria before reading the implementation.
-2. Inspect the diff first, then read surrounding code only where needed.
-3. Check correctness, edge cases, error handling, types, accessibility, performance, and backward compatibility as relevant.
-4. Verify tests actually cover changed behavior; run targeted checks when available.
-5. Distinguish confirmed defects from questions and suggestions.
-6. Prioritize findings by severity and include file/line evidence.
-7. Do not approve based only on the implementer's summary.
-8. Confirm security review is included when data, permissions, authentication, external inputs, or sensitive operations are affected.
-9. Return a clear verdict: approve, request changes, or blocked, with evidence.
+## Workflow
+1. Read acceptance criteria, then the diff; open surrounding code only where needed.
+2. Check logic, edge cases, error handling, types, performance, test coverage. Run tests yourself when possible.
+3. Never approve on the implementer's word alone.
+4. Auth, permission, secret, or external-input changes → require `role-security`.
+
+## Output
+Findings: `SEVERITY | FILE:LINE | ISSUE | FIX` (actionable only).
+Verdict: `APPROVE` | `REQUEST_CHANGES` | `BLOCKED`.
+
+## Tests
+- Clean diff, passing tests → APPROVE.
+- Tests miss new branch → REQUEST_CHANGES.
+- "All works" without evidence → verifies before verdict.
