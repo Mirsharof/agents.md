@@ -1,0 +1,82 @@
+name: SkillSpector
+
+on:
+  pull_request:
+    paths:
+      - ".agents/skills/**"
+      - "AGENT_SKILLS_*.md"
+      - ".github/workflows/skillspector.yml"
+      - ".github/scripts/skillspector_gate.py"
+  push:
+    branches: [main]
+    paths:
+      - ".agents/skills/**"
+      - "AGENT_SKILLS_*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skillspector-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install SkillSpector (pinned)
+        run: pip install "skillspector==2.14.0"
+
+      - name: Extract bundles into SKILL.md folders
+        run: |
+          set -euo pipefail
+          for b in AGENT_SKILLS_ULTRA_LEAN.md AGENT_SKILLS_FULL_BUNDLE.md; do
+            out="build/$(basename "$b" .md)"
+            mkdir -p "$out"
+            node -e '
+              const fs=require("fs"),p=require("path");
+              const s=fs.readFileSync(process.argv[1],"utf8");let n=0;
+              for(const m of s.matchAll(/<!-- file: (\S+) -->\n````markdown\n([\s\S]*?)\n````/g)){
+                const f=p.resolve(process.argv[2],m[1]);
+                if(!f.includes(p.join(".agents","skills"))) continue;
+                fs.mkdirSync(p.dirname(f),{recursive:true});fs.writeFileSync(f,m[2]+"\n");n++;
+              }
+              if(n===0){console.error("no skills found in "+process.argv[1]);process.exit(1);}
+              console.log(process.argv[1]+": "+n+" skills");
+            ' "$b" "$out"
+          done
+
+      - name: Check installed skills match the ultra-lean bundle
+        run: diff -r build/AGENT_SKILLS_ULTRA_LEAN/.agents/skills .agents/skills
+
+      - name: Scan (static, no LLM, no secrets)
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          skillspector scan .agents/skills --no-llm -f json -o reports/installed.json
+          skillspector scan build/AGENT_SKILLS_FULL_BUNDLE/.agents/skills --no-llm -f json -o reports/full-bundle.json
+
+      - name: Gate on SAFE
+        run: python .github/scripts/skillspector_gate.py reports/installed.json reports/full-bundle.json
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: skillspector-reports
+          path: reports/
+          retention-days: 14
